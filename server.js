@@ -18,7 +18,7 @@ const readJ = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } ca
 const writeJ = (f, v) => { fs.writeFileSync(f + '.tmp', JSON.stringify(v, null, 1)); fs.renameSync(f + '.tmp', f); };
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4', '.ico': 'image/x-icon' };
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 const KINDS = new Set(['Music booking', 'Design / media request', 'Fan photo submission', 'Subscriber', 'Contact message']);
 
 // simple per-IP rate limit: 10 submissions per 10 minutes
@@ -61,6 +61,7 @@ function clean(v, n = 2000) { return String(v ?? '').slice(0, n); }
 function serveStatic(req, res, urlPath) {
   let p = decodeURIComponent(urlPath);
   if (p === '/') p = '/index.html';
+  else if (p === '/vnc-labs' || p === '/rabbitheart') p += '.html';   // clean URLs for the standalone pages
   const file = path.normalize(path.join(PUB, p));
   if (!file.startsWith(PUB)) return send(res, 403, 'Forbidden', 'text/plain');
   fs.stat(file, (err, st) => {
